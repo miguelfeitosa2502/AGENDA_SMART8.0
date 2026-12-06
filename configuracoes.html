@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configurações — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Configurações</h1><p>Aparência, fuso horário, calendário e preferências de notificação</p></div>
+</div>
+
+<form id="form-cfg" class="fm" style="max-width:720px">
+  <div class="card-box fm">
+    <h2>Aparência & Tema</h2>
+    <div class="row">
+      <label>Tema da interface
+        <select id="cfg-tema">
+          <option value="sistema">Seguir sistema operacional</option>
+          <option value="claro">Tema Claro</option>
+          <option value="escuro">Tema Escuro</option>
+        </select>
+      </label>
+      <label>Primeiro dia da semana
+        <select id="cfg-fdw">
+          <option value="0">Domingo</option>
+          <option value="1">Segunda-feira</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card-box fm">
+    <h2>Fuso Horário</h2>
+    <label>Fuso horário da conta (aplicado em calendário, tarefas e alertas)
+      <select id="cfg-tz">
+        <option value="America/Sao_Paulo">Brasília / São Paulo (America/Sao_Paulo)</option>
+        <option value="America/Fortaleza">Fortaleza / Nordeste (America/Fortaleza)</option>
+        <option value="America/Manaus">Manaus / Amazonas (America/Manaus)</option>
+        <option value="America/Rio_Branco">Rio Branco / Acre (America/Rio_Branco)</option>
+        <option value="America/Noronha">Fernando de Noronha (America/Noronha)</option>
+        <option value="Europe/Lisbon">Lisboa (Europe/Lisbon)</option>
+        <option value="America/New_York">Nova York (America/New_York)</option>
+        <option value="UTC">UTC</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="card-box fm">
+    <h2>Preferências de Notificação</h2>
+    <label class="chk"><input type="checkbox" id="n-lemb"> Disparar lembretes agendados de compromissos e tarefas</label>
+    <label class="chk"><input type="checkbox" id="n-atr"> Alertar sobre tarefas atrasadas</label>
+    <label class="chk"><input type="checkbox" id="n-conf"> Avisar sobre conflitos de horário na agenda</label>
+    <label class="chk"><input type="checkbox" id="n-venc"> Alertar sobre contas a pagar/receber no vencimento</label>
+    <div class="row" style="align-items:center">
+      <label class="chk"><input type="checkbox" id="n-res"> Enviar resumo diário</label>
+      <label>Horário do resumo<input type="time" id="n-hora" value="08:00"></label>
+    </div>
+  </div>
+
+  <div class="row end">
+    <button type="submit" class="btn pri">Salvar configurações</button>
+  </div>
+</form>
+</main><div id="toasts"></div>
+<script type="module" src="js/configuracoes.js"></script></body></html>

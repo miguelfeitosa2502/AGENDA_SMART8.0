@@ -1,0 +1,151 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Financeiro — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Financeiro</h1><p>Controle completo de saldo, contas, metas e planejamento</p></div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <input type="month" id="f-mes" style="width:auto">
+    <button id="btn-nova-carteira" class="btn">+ Carteira</button>
+    <button id="btn-nova-mov" class="btn pri">+ Movimentação</button>
+  </div>
+</div>
+
+<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+  <div><b id="fin-saldo">R$ 0,00</b><span>Saldo total em carteiras</span></div>
+  <div><b id="fin-rec" style="color:var(--ok)">R$ 0,00</b><span>Receitas no mês</span></div>
+  <div><b id="fin-desp" style="color:var(--er)">R$ 0,00</b><span>Despesas no mês</span></div>
+  <div><b id="fin-pend">R$ 0,00</b><span>A pagar / receber (pendente)</span></div>
+</div>
+
+<div class="tabs" id="fin-tabs" style="margin-bottom:1.25rem;width:fit-content;flex-wrap:wrap">
+  <button data-t="movs" class="on">Movimentações & Contas</button>
+  <button data-t="carteiras">Carteiras & Categorias</button>
+  <button data-t="metas">Limite & Metas de Economia</button>
+  <button data-t="compras">Planejamento de Compras</button>
+  <button data-t="graficos">Gráficos & Relatório Mensal</button>
+</div>
+
+<!-- ABA 1: MOVIMENTAÇÕES -->
+<section id="tab-movs">
+  <div class="flt" style="flex-wrap:wrap">
+    <select id="fm-tipo"><option value="">Todos os tipos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option><option value="transferencia">Transferências</option></select>
+    <select id="fm-status"><option value="">Todos os status</option><option value="pago">Pago / Recebido</option><option value="pendente">Pendente (A pagar/receber)</option></select>
+    <select id="fm-cart"><option value="">Todas as carteiras</option></select>
+    <label class="chk"><input type="checkbox" id="fm-rec"> Apenas recorrentes</label>
+  </div>
+  <div id="lista-movs"></div>
+</section>
+
+<!-- ABA 2: CARTEIRAS & CATEGORIAS -->
+<section id="tab-carteiras" hidden>
+  <div class="cols">
+    <div>
+      <div class="ph" style="margin-bottom:.6rem"><h2 style="margin:0;font-size:1.05rem">Minhas Carteiras e Contas</h2></div>
+      <div id="lista-carteiras" class="pg"></div>
+    </div>
+    <div>
+      <div class="ph" style="margin-bottom:.6rem"><h2 style="margin:0;font-size:1.05rem">Categorias Financeiras</h2><button class="btn" id="btn-nova-cat">+ Categoria</button></div>
+      <div id="lista-cats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABA 3: LIMITE MENSAL & METAS DE ECONOMIA -->
+<section id="tab-metas" hidden>
+  <div class="cols">
+    <div class="card-box">
+      <h2>Limite Mensal de Gastos</h2>
+      <form id="form-limite" class="fm">
+        <label>Teto de despesas para <span id="lbl-mes-lim"></span> (R$)<input type="number" step="0.01" min="0" id="inp-limite" required></label>
+        <button class="btn pri" type="submit" style="width:fit-content">Salvar limite</button>
+      </form>
+      <div id="limite-status" style="margin-top:1rem"></div>
+    </div>
+    <div class="card-box">
+      <div class="ph" style="margin-bottom:.5rem"><h2 style="margin:0">Metas de Economia</h2><button class="btn pri" id="btn-nova-meta">+ Meta</button></div>
+      <div id="lista-metas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABA 4: PLANEJAMENTO DE COMPRAS -->
+<section id="tab-compras" hidden>
+  <div class="ph" style="margin-bottom:.6rem"><h2 style="margin:0;font-size:1.05rem">Lista de Compras Planejadas</h2><button class="btn pri" id="btn-nova-compra">+ Item planejado</button></div>
+  <div id="lista-compras"></div>
+</section>
+
+<!-- ABA 5: GRÁFICOS & RELATÓRIOS MENSAIS -->
+<section id="tab-graficos" hidden>
+  <div class="cols">
+    <div class="card-box"><h2>Despesas por Categoria (Mês)</h2><div id="chart-cats"></div></div>
+    <div class="card-box"><h2>Receitas vs Despesas (Últimos 6 meses)</h2><div id="chart-6m"></div></div>
+  </div>
+  <div class="card-box" style="margin-top:1.5rem">
+    <div class="ph" style="margin-bottom:.5rem"><h2 style="margin:0">Relatório Mensal Consolidado</h2><button class="btn" id="btn-export-csv">Exportar CSV do mês</button></div>
+    <div id="rel-mensal"></div>
+  </div>
+</section>
+</main><div id="toasts"></div>
+
+<!-- MODAL MOVIMENTAÇÃO -->
+<dialog id="dlg-mov"><form id="form-mov" class="fm"><h2 id="dm-t">Nova movimentação</h2>
+  <div class="row">
+    <label>Tipo<select id="m-tipo"><option value="despesa">Despesa</option><option value="receita">Receita</option><option value="transferencia">Transferência</option></select></label>
+    <label>Status<select id="m-status"><option value="pago">Pago / Recebido</option><option value="pendente">Pendente (A pagar/receber)</option></select></label>
+  </div>
+  <label>Descrição<input id="m-desc" required maxlength="140"></label>
+  <div class="row">
+    <label>Valor (R$)<input id="m-val" type="number" step="0.01" min="0.01" required></label>
+    <label>Data competência<input id="m-comp" type="date" required></label>
+    <label>Vencimento<input id="m-venc" type="date"></label>
+  </div>
+  <div class="row">
+    <label>Carteira<select id="m-cart"><option value="">Selecione...</option></select></label>
+    <label id="lbl-cart-dest" hidden>Carteira destino<select id="m-cart-dest"><option value="">Selecione...</option></select></label>
+    <label>Categoria<select id="m-cat"><option value="">Sem categoria</option></select></label>
+  </div>
+  <div class="row">
+    <label>Projeto vinculado (opcional)<select id="m-proj"><option value="">Sem projeto</option></select></label>
+    <label>Tags<input id="m-tags" placeholder="ex: fixo, casa"></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="m-rec"> Despesa/Receita recorrente</label>
+  <div class="row" id="row-rec" hidden>
+    <label>Frequência<select id="m-freq"><option value="mensal">Mensal</option><option value="semanal">Semanal</option><option value="anual">Anual</option></select></label>
+    <label>Repetir por quantos meses/vezes?<input type="number" id="m-reps" min="1" max="36" value="12"></label>
+  </div>
+  <div class="row end"><button type="button" id="m-del" class="btn red" hidden>Excluir</button><button type="button" class="btn" id="m-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<!-- MODAL CARTEIRA -->
+<dialog id="dlg-cart"><form id="form-cart" class="fm"><h2>Nova carteira</h2>
+  <label>Nome<input id="c-nome" required placeholder="Ex: Nubank, Carteira Física, Itaú"></label>
+  <div class="row">
+    <label>Tipo<select id="c-tipo"><option value="conta_corrente">Conta Corrente</option><option value="carteira">Dinheiro / Carteira</option><option value="poupanca">Poupança</option><option value="cartao_credito">Cartão de Crédito</option><option value="investimento">Investimento</option></select></label>
+    <label>Saldo inicial (R$)<input id="c-saldo" type="number" step="0.01" value="0"></label>
+    <label>Cor<input id="c-cor" type="color" value="#3D568F"></label>
+  </div>
+  <div class="row end"><button type="button" class="btn" id="c-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<!-- MODAL META ECONOMIA -->
+<dialog id="dlg-meta"><form id="form-meta" class="fm"><h2>Meta de economia</h2>
+  <label>Nome da meta<input id="mt-nome" required placeholder="Ex: Reserva de emergência, Viagem"></label>
+  <div class="row">
+    <label>Valor alvo (R$)<input id="mt-alvo" type="number" step="0.01" min="1" required></label>
+    <label>Já guardado (R$)<input id="mt-atual" type="number" step="0.01" min="0" value="0"></label>
+    <label>Prazo<input id="mt-prazo" type="date"></label>
+  </div>
+  <div class="row end"><button type="button" class="btn" id="mt-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<!-- MODAL COMPRA PLANEJADA -->
+<dialog id="dlg-compra"><form id="form-compra" class="fm"><h2>Planejar compra</h2>
+  <label>Item<input id="cp-item" required placeholder="Ex: Notebook, Geladeira"></label>
+  <div class="row">
+    <label>Valor estimado (R$)<input id="cp-val" type="number" step="0.01" min="0" required></label>
+    <label>Prioridade<select id="cp-prio"><option value="baixa">Baixa</option><option value="media" selected>Média</option><option value="alta">Alta</option></select></label>
+    <label>Data prevista<input id="cp-data" type="date"></label>
+  </div>
+  <div class="row end"><button type="button" class="btn" id="cp-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<script type="module" src="js/financeiro.js"></script></body></html>

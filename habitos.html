@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hábitos e Metas — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Hábitos e Metas</h1><p>Construa constância diária e acompanhe seus objetivos</p></div>
+  <div style="display:flex;gap:.5rem">
+    <button id="btn-novo-hab" class="btn">+ Novo hábito</button>
+    <button id="btn-nova-meta" class="btn pri">+ Nova meta</button>
+  </div>
+</div>
+
+<div class="cols">
+  <section>
+    <h2>Rastreador de Hábitos (Últimos 7 dias)</h2>
+    <div id="lista-habitos"></div>
+  </section>
+  <section>
+    <h2>Metas Pessoais & Profissionais</h2>
+    <div id="lista-metas"></div>
+  </section>
+</div>
+</main><div id="toasts"></div>
+
+<dialog id="dlg-hab"><form id="form-hab" class="fm"><h2>Novo hábito</h2>
+  <label>Nome do hábito<input id="h-nome" required placeholder="Ex: Ler 20 páginas, Treinar, Beber 2L de água"></label>
+  <div class="row">
+    <label>Meta semanal (dias)<input id="h-meta" type="number" min="1" max="7" value="7"></label>
+    <label>Cor<input id="h-cor" type="color" value="#3D568F"></label>
+  </div>
+  <div class="row end"><button type="button" class="btn" id="h-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dlg-meta"><form id="form-meta" class="fm"><h2>Nova meta</h2>
+  <label>Título da meta<input id="m-tit" required placeholder="Ex: Concluir certificação, Correr 10km"></label>
+  <div class="row">
+    <label>Valor inicial<input id="m-ini" type="number" step="0.1" value="0"></label>
+    <label>Valor atual<input id="m-atu" type="number" step="0.1" value="0"></label>
+    <label>Valor alvo<input id="m-alv" type="number" step="0.1" value="100" required></label>
+  </div>
+  <div class="row">
+    <label>Unidade<input id="m-uni" value="%" placeholder="%, km, livros, horas"></label>
+    <label>Prazo<input id="m-prz" type="date"></label>
+    <label>Cor<input id="m-cor" type="color" value="#3D568F"></label>
+  </div>
+  <div class="row end"><button type="button" class="btn" id="m-cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+</form></dialog>
+
+<script type="module" src="js/habitos.js"></script></body></html>

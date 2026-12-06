@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Histórico Geral — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Histórico Geral de Atividades</h1><p>Registro completo de todas as ações feitas por você ou pelo Assistente IA</p></div>
+</div>
+<div class="flt" style="flex-wrap:wrap">
+  <select id="fh-ent">
+    <option value="">Todas as entidades</option>
+    <option value="compromisso">Compromissos</option>
+    <option value="tarefa">Tarefas</option>
+    <option value="projeto">Projetos</option>
+    <option value="movimentacao">Financeiro</option>
+    <option value="habito">Hábitos</option>
+    <option value="meta">Metas</option>
+  </select>
+  <select id="fh-orig">
+    <option value="">Todas as origens</option>
+    <option value="usuario">Usuário</option>
+    <option value="ia">Assistente IA</option>
+  </select>
+  <input id="fh-busca" placeholder="Buscar na descrição..." style="max-width:240px">
+</div>
+<div id="lista-hist"></div>
+</main><div id="toasts"></div>
+<script type="module" src="js/historico.js"></script></body></html>

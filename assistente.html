@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistente IA — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main" style="display:flex;flex-direction:column;height:calc(100vh - 52px)">
+<div class="ph" style="margin-bottom:.75rem">
+  <div><h1>Assistente IA</h1><p>Consulte e gerencie agenda, tarefas e finanças com confirmação segura</p></div>
+  <button id="btn-limpar-chat" class="btn">Limpar histórico</button>
+</div>
+
+<div id="chat-box" class="chat-box" aria-live="polite"></div>
+
+<div class="chat-prompts">
+  <button type="button" class="btn sm" data-prompt="Quais são meus compromissos e tarefas para hoje?">📅 Resumo de hoje</button>
+  <button type="button" class="btn sm" data-prompt="Como está meu saldo e minhas despesas deste mês?">💰 Resumo financeiro</button>
+  <button type="button" class="btn sm" data-prompt="Quero agendar uma reunião. Conduza o agendamento fazendo perguntas, uma de cada vez. Não sugira nem invente título, data, horário ou local. Comece perguntando qual é o assunto da reunião.">➕ Agendar reunião</button>
+  <button type="button" class="btn sm" data-prompt="Quero criar uma tarefa. Conduza o cadastro fazendo perguntas, uma de cada vez. Não sugira nem invente título, prazo ou prioridade. Comece perguntando qual tarefa preciso realizar.">✅ Criar tarefa</button>
+</div>
+
+<form id="chat-form" class="chat-form">
+  <input id="chat-input" required placeholder="Pergunte algo ou peça para criar/alterar compromissos, tarefas ou finanças..." autocomplete="off">
+  <button class="btn pri" id="chat-send" type="submit">Enviar</button>
+</form>
+</main><div id="toasts"></div>
+<script type="module" src="js/assistente.js"></script></body></html>

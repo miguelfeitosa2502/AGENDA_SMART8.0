@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendário — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="bar">
+  <div class="nav"><button id="prev" aria-label="Período anterior">‹</button><button id="hoje">Hoje</button><button id="next" aria-label="Próximo período">›</button><h1 id="titulo"></h1></div>
+  <label class="chk" style="font-size:.82rem"><input type="checkbox" id="toggle-fin" checked> Mostrar vencimentos (R$)</label>
+  <div class="tabs"><button data-v="dia">Dia</button><button data-v="semana">Semana</button><button data-v="mes">Mês</button><button data-v="lista">Lista</button></div>
+  <button id="novo" class="btn pri">Novo compromisso</button>
+</div>
+<div id="cal" aria-live="polite"></div></main><div id="toasts" aria-live="polite"></div>
+
+<dialog id="dlg"><form id="form" class="fm"><h2 id="dt"></h2>
+<label>Título<input id="t" required maxlength="120"></label>
+<label>Descrição<textarea id="d" maxlength="1000" rows="2"></textarea></label>
+<label>Local<input id="l" maxlength="120"></label>
+<label class="chk"><input id="dia" type="checkbox"> Dia inteiro</label>
+<div class="row"><label>Início<input id="i" type="datetime-local" required></label><label>Término<input id="f" type="datetime-local" required></label></div>
+<div class="row">
+  <label>Projeto<select id="p"><option value="">Sem projeto</option></select></label>
+  <label>Categoria<select id="cat"><option value="">Sem categoria</option></select></label>
+</div>
+<div class="row">
+  <label>Tags (separadas por vírgula)<input id="tags" placeholder="ex: reunião, cliente, urgente"></label>
+  <label>Status<select id="st"><option value="agendado">Agendado</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select></label>
+  <label>Cor<input id="cor" type="color" value="#3D568F"></label>
+</div>
+<div class="row end"><button type="button" id="del" class="btn red" hidden>Excluir</button><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn pri" type="submit">Salvar</button></div>
+</form></dialog>
+
+<script type="module" src="js/app.js"></script></body></html>

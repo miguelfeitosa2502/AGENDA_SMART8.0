@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1 id="hello">Olá</h1><p id="data"></p></div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <button class="btn" id="btn-personalizar">Personalizar painel</button>
+    <a class="btn" href="tarefas.html?novo=1">Nova tarefa</a>
+    <a class="btn pri" href="app.html?novo=1">Novo compromisso</a>
+  </div>
+</div>
+<div id="w-stats" class="hero">
+  <div><h2>Resumo da sua rotina</h2><div class="hero-nums">
+    <div><b id="s1">–</b><span>Compromissos hoje</span></div>
+    <div><b id="s2">–</b><span>Tarefas pendentes</span></div>
+    <div><b id="s3">–</b><span>Concluídas em 7 dias</span></div>
+  </div></div>
+  <div class="hero-ring" id="ring" style="--pct:0" role="img" aria-label="Taxa de conclusão de tarefas"><span id="ring-t">–</span><small>conclusão</small></div>
+</div>
+<div class="cols" id="painel-grid">
+  <section id="w-hoje"><h2>Hoje</h2><div id="hj"></div></section>
+  <section id="w-tarefas"><h2>Tarefas em aberto</h2><div id="tf"></div></section>
+  <section id="w-proximos"><h2>Próximos dias</h2><div id="pr"></div></section>
+  <section id="w-financeiro_resumo"><h2>Resumo financeiro do mês</h2><div id="fin-res"></div></section>
+  <section id="w-habitos_hoje"><h2>Hábitos de hoje</h2><div id="hab-res"></div></section>
+</div>
+</main><div id="toasts"></div>
+<dialog id="dlg-widgets">
+  <form method="dialog" class="fm" id="form-widgets">
+    <h2>Personalizar Painel</h2>
+    <p style="margin:0;color:var(--mut);font-size:.85rem">Escolha quais blocos deseja exibir na tela inicial:</p>
+    <label class="chk"><input type="checkbox" name="w" value="stats"> Indicadores rápidos (topo)</label>
+    <label class="chk"><input type="checkbox" name="w" value="hoje"> Compromissos de hoje</label>
+    <label class="chk"><input type="checkbox" name="w" value="tarefas"> Tarefas em aberto</label>
+    <label class="chk"><input type="checkbox" name="w" value="proximos"> Próximos dias</label>
+    <label class="chk"><input type="checkbox" name="w" value="financeiro_resumo"> Resumo financeiro do mês</label>
+    <label class="chk"><input type="checkbox" name="w" value="habitos_hoje"> Hábitos de hoje</label>
+    <div class="row end">
+      <button type="button" class="btn" id="cancel-w">Cancelar</button>
+      <button type="submit" class="btn pri">Salvar layout</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="js/painel.js"></script></body></html>

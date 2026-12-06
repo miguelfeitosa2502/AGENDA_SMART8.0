@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatórios — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Relatórios Consolidados</h1><p>Visão analítica de agenda, tarefas, projetos, hábitos e finanças</p></div>
+  <div style="display:flex;gap:.5rem">
+    <select id="rel-periodo" style="width:auto">
+      <option value="7">Últimos 7 dias</option>
+      <option value="30" selected>Últimos 30 dias</option>
+      <option value="90">Últimos 90 dias</option>
+    </select>
+    <button class="btn pri" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</div>
+
+<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))" id="rel-kpis"></div>
+
+<div class="cols">
+  <div class="card-box"><h2>Desempenho por Projeto</h2><div id="rel-projetos"></div></div>
+  <div class="card-box"><h2>Balanço Financeiro no Período</h2><div id="rel-fin"></div></div>
+</div>
+</main><div id="toasts"></div>
+<script type="module" src="js/relatorios.js"></script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perfil — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph">
+  <div><h1>Meu Perfil</h1><p>Gerencie seu nome, foto de exibição e informações da conta</p></div>
+</div>
+
+<form id="form-perfil" class="card-box fm" style="max-width:560px">
+  <div style="display:flex;align-items:center;gap:1rem">
+    <div id="avatar-preview"></div>
+    <div style="display:grid;gap:.4rem">
+      <label class="btn" style="width:fit-content;cursor:pointer">
+        Escolher foto do dispositivo
+        <input type="file" id="p-file" accept="image/*" hidden>
+      </label>
+      <small style="color:var(--mut)">Ou informe uma URL de imagem abaixo</small>
+    </div>
+  </div>
+
+  <label>Nome de exibição<input id="p-nome" required minlength="2" maxlength="80"></label>
+  <label>URL da foto (opcional)<input id="p-foto" placeholder="https://..."></label>
+  <label>Bio / Sobre você<textarea id="p-bio" rows="2" maxlength="300"></textarea></label>
+  <label>E-mail da conta<input id="p-email" disabled></label>
+
+  <div class="row end">
+    <button type="submit" class="btn pri">Salvar perfil</button>
+  </div>
+</form>
+</main><div id="toasts"></div>
+<script type="module" src="js/perfil.js"></script></body></html>
