@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarefas — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph"><h1>Tarefas</h1><div style="display:flex;gap:.5rem"><a class="btn" href="produtividade.html">Abrir Kanban / Pomodoro</a><button id="novo" class="btn pri">Nova tarefa</button></div></div>
+<div class="flt">
+  <select id="fs" aria-label="Status"><option value="">Todos os status</option><option value="pendente">Pendente</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option><option value="cancelada">Cancelada</option></select>
+  <select id="fp" aria-label="Prioridade"><option value="">Todas as prioridades</option><option value="urgente">Urgente</option><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>
+  <select id="fc" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+  <input id="ftag" placeholder="Filtrar por tag..." style="max-width:180px">
+</div>
+<div id="lista"></div></main><div id="toasts"></div>
+<dialog id="dlg"><form id="form" class="fm"><h2 id="dt"></h2>
+<label>Título<input id="t" required maxlength="160"></label>
+<label>Descrição<textarea id="d" rows="2" maxlength="1000"></textarea></label>
+<div class="row"><label>Prioridade<select id="pr"><option value="baixa">Baixa</option><option value="media" selected>Média</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></label><label>Status<select id="st"><option value="pendente">Pendente</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option><option value="cancelada">Cancelada</option></select></label></div>
+<div class="row"><label>Prazo<input id="pz" type="datetime-local"></label><label>Projeto<select id="pj"><option value="">Sem projeto</option></select></label></div>
+<div class="row"><label>Categoria<select id="cat"><option value="">Sem categoria</option></select></label><label>Tags (separadas por vírgula)<input id="tags" placeholder="ex: trabalho, casa"></label></div>
+<div class="row end"><button type="button" id="del" class="btn red" hidden>Excluir</button><button type="button" id="cancel">Cancelar</button><button class="btn pri">Salvar</button></div></form></dialog>
+<script type="module" src="js/tarefas.js"></script></body></html>

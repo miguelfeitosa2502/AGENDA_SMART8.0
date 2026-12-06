@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projetos — Agenda Smart</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="app"><aside class="side" id="side"></aside><main class="main">
+<div class="ph"><h1>Projetos</h1><button id="novo" class="btn pri">Novo projeto</button></div><div id="grid" class="pg"></div></main><div id="toasts"></div>
+<dialog id="dlg"><form id="form" class="fm"><h2 id="dt"></h2><label>Nome<input id="n" required maxlength="80"></label><label>Descrição<textarea id="d" rows="2" maxlength="500"></textarea></label>
+<div class="row"><label>Status<select id="st"><option value="ativo">Ativo</option><option value="pausado">Pausado</option><option value="concluido">Concluído</option><option value="arquivado">Arquivado</option></select></label><label>Cor<input id="cor" type="color" value="#3D568F"></label></div>
+<div class="row"><label>Início<input id="di" type="date"></label><label>Fim<input id="df" type="date"></label></div>
+<div class="row end"><button type="button" id="del" class="btn red" hidden>Excluir / Arquivar</button><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn pri">Salvar</button></div></form></dialog>
+<script type="module" src="js/projetos.js"></script></body></html>
